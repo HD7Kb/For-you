@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Luz Ester 💛</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffefd5 0%, #ffe4b5 100%);
+            font-family: 'Segoe UI', 'Dancing Script', 'Georgia', cursive;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .contenedor {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+        h1 { color: #e8a735;
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+        font-family: 'Dancing Script', cursive; }
+        .nombre { color: #fbc02d; font-size: 2.2rem; margin-bottom: 20px; font-weight: bold; font-family: 'Dancing Script', cursive; }
+        .girasol-container { position: relative; width: 250px; height: 250px; margin: 20px auto; }
+        .girasol { position: absolute; font-size: 22px; opacity: 0; animation: aparecer 0.8s ease-out forwards; }
+        @keyframes aparecer { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+        p { color: #5a5a5a; font-style: italic; line-height: 1.6; margin: 20px 0; }
+        .notification {
+            background: #fbc02d;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(251, 192, 45, 0.4);
+            transition: transform 0.2s;
+        }
+        .notification:active { transform: scale(0.9); }
+        .petal { position: fixed; pointer-events: none; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Flores Amarillas para...</h1>
+        <div class="nombre">💛 Luz Ester 💛</div>
+        <div class="girasol-container" id="corazon"></div>
+        <p>"Si pudiera elegir un lugar seguro, sería a tu lado."</p>
+        <div class="notification" id="btnSultán">
+            🔔 UN TOQUE TÉCNICO 🔔
+        </div>
+    </div>
+
+    <script>
+        const contenedor = document.getElementById('corazon');
+        for (let i = 0; i < 50; i++) {
+            const t = (i / 50) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            const flor = document.createElement('div');
+            flor.className = 'girasol';
+            flor.innerHTML = '🌻';
+            flor.style.left = (x * 7 + 125) + 'px';
+            flor.style.top = (y * 7 + 125) + 'px';
+            flor.style.animationDelay = (i * 0.05) + 's';
+            contenedor.appendChild(flor);
+        }
+
+        function createPetal() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.innerHTML = '🌻';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 6000);
+        }
+        setInterval(createPetal, 500);
+
+        document.getElementById('btnSultán').addEventListener('click', () => {
+            const num = "584242787938";
+            const msj = encodeURIComponent("Mi amor... ¡Me encantó el detalle! 🌻✨ Gracias");
+            window.location.href = `https://wa.me/${num}?text=${msj}`;
+        });
+    </script>
+</body>
+  </html>
